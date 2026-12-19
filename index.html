@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VaptTudo - Tudo em um clique</title>
+  <link rel="icon" type="image/png" href="icone.png">
+  <link rel="apple-touch-icon" href="icone.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0f172a">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background-color: #f8fafc; color: #0f172a; padding-bottom: 50px; }
+
+    .top-bar { background: #0f172a; color: white; padding: 20px 18px 28px; border-bottom-left-radius: 24px; border-bottom-right-radius: 24px; }
+    .top-header { max-width: 540px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-logo { width: 38px; height: 38px; border-radius: 10px; background: #f97316; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: bold; }
+    .brand-text h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.3px; }
+    .brand-text h1 span { color: #f97316; }
+    .brand-text p { font-size: 11px; color: #94a3b8; }
+
+    .btn-install { display: none; background: #f97316; color: white; border: none; padding: 8px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .btn-install:active { transform: scale(0.95); }
+
+    .search-wrap { max-width: 540px; margin: 16px auto 0; }
+    .search-wrap input { width: 100%; background: #1e293b; color: white; border: 1px solid #334155; padding: 12px 16px; border-radius: 14px; font-size: 14px; outline: none; }
+    .search-wrap input::placeholder { color: #94a3b8; }
+
+    .main-content { max-width: 540px; margin: 0 auto; padding: 18px 16px 0; }
+
+    .section-title { font-size: 14px; font-weight: 700; color: #334155; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .quick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 24px; text-align: center; }
+    .quick-item { text-decoration: none; color: #1e293b; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .quick-circle { width: 58px; height: 58px; border-radius: 20px; background: white; display: flex; align-items: center; justify-content: center; font-size: 24px; box-shadow: 0 3px 10px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; transition: transform 0.15s; }
+    .quick-item:active .quick-circle { transform: scale(0.92); }
+    .quick-label { font-size: 11px; font-weight: 600; color: #475569; line-height: 1.2; }
+
+    .promo-banner { background: linear-gradient(120deg, #f97316, #ea580c); color: white; border-radius: 18px; padding: 18px; margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; box-shadow: 0 6px 16px rgba(234, 88, 12, 0.25); }
+    .promo-tag { background: rgba(0,0,0,0.25); font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 6px; text-transform: uppercase; display: inline-block; margin-bottom: 6px; }
+    .promo-banner h2 { font-size: 16px; font-weight: 800; margin-bottom: 4px; }
+    .promo-banner p { font-size: 12px; opacity: 0.92; line-height: 1.3; }
+    .promo-btn { background: white; color: #ea580c; text-decoration: none; font-weight: 800; font-size: 12px; padding: 10px 14px; border-radius: 12px; white-space: nowrap; }
+
+    .service-list { display: flex; flex-direction: column; gap: 10px; }
+    .service-row { background: white; border-radius: 16px; padding: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-decoration: none; color: inherit; border: 1px solid #e2e8f0; box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+    .service-row:active { background: #f1f5f9; }
+    .row-left { display: flex; align-items: center; gap: 12px; }
+    .row-icon { width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+    .bg-blue { background: #eff6ff; color: #2563eb; }
+    .bg-yellow { background: #fefce8; color: #ca8a04; }
+    .bg-orange { background: #fff7ed; color: #ea580c; }
+    .bg-green { background: #f0fdf4; color: #16a34a; }
+    
+    .row-info h3 { font-size: 14px; font-weight: 700; color: #0f172a; margin-bottom: 2px; }
+    .row-info p { font-size: 12px; color: #64748b; }
+    .row-badge { font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 8px; background: #f1f5f9; color: #475569; white-space: nowrap; }
+
+    footer { text-align: center; margin-top: 32px; font-size: 11px; color: #94a3b8; padding: 0 16px; }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="top-header">
+      <div class="brand">
+        <div class="brand-logo">⚡</div>
+        <div class="brand-text">
+          <h1>Vapt<span>Tudo</span></h1>
+          <p>Serviços, Apps e Ofertas</p>
+        </div>
+      </div>
+      <button id="btn-instalar" class="btn-install" onclick="instalarApp()">📲 Baixar App</button>
+    </div>
+    <div class="search-wrap">
+      <input type="text" id="busca" placeholder="🔍 O que você procura hoje?" onkeyup="filtrarLista()">
+    </div>
+  </div>
+
+  <div class="main-content">
+
+    <div class="section-title">Acesso Rápido</div>
+    <div class="quick-grid" id="atalhos-rapidos"></div>
+
+    <div class="promo-banner">
+      <div>
+        <span class="promo-tag">Destaque Nacional</span>
+        <h2>Sua Marca no VaptTudo</h2>
+        <p>Divulgue seu aplicativo, loja ou serviço para usuários de todo o Brasil.</p>
+      </div>
+      <a id="link-banner-vip" href="#" target="_blank" rel="noopener noreferrer" class="promo-btn">Anunciar</a>
+    </div>
+
+    <div class="section-title">Parceiros & Oportunidades</div>
+    <div class="service-list" id="lista-servicos"></div>
+
+  </div>
+
+  <footer>
+    <p>VaptTudo — Hub de Serviços, Aplicativos e Ofertas Parceiras.</p>
+  </footer>
+
+  <script>
+    const proto = "https://";
+    const whatsAppContato = proto + "wa.me/" + "5511999999999";
+
+    document.getElementById('link-banner-vip').href = whatsAppContato + "?text=Olá!%20Quero%20saber%20os%20valores%20para%20anunciar%20no%20VaptTudo.";
+
+    const atalhos = [
+      { icone: "📦", nome: "Rastrear Encomenda", link: proto + "correios.com.br/" + "app/index.php" },
+      { icone: "📍", nome: "Buscar CEP", link: proto + "correios.com.br/" + "app/endereco/index.php" },
+      { icone: "🇧🇷", nome: "Serviços Gov.br", link: proto + "www.gov.br/" + "pt-br" },
+      { icone: "📢", nome: "Anuncie Aqui", link: whatsAppContato + "?text=Olá!%20Quero%20anunciar%20no%20VaptTudo." }
+    ];
+
+    const parceiros = [
+      {
+        titulo: "Espaço Oficial para App ou Empresa",
+        descricao: "Seja um parceiro em destaque nesta lista nacional",
+        etiqueta: "Patrocinado",
+        icone: "🚀",
+        cor: "bg-orange",
+        link: whatsAppContato + "?text=Olá!%20Quero%20colocar%20minha%20empresa%20no%20VaptTudo."
+      },
+      {
+        titulo: "Loja Oficial Magalu",
+        descricao: "Eletrônicos, eletrodomésticos e ofertas do dia",
+        etiqueta: "Loja Parceira",
+        icone: "💙",
+        cor: "bg-blue",
+        link: proto + "magazinevoce.com.br/" + "magazinelimakuasetudo/"
+      },
+      {
+        titulo: "Seleção Mercado Livre",
+        descricao: "Produtos com entrega rápida e descontos exclusivos",
+        etiqueta: "Ofertas",
+        icone: "💛",
+        cor: "bg-yellow",
+        link: proto + "mercadolivre.com" + "sec/31Lp2yz"
+      },
+      {
+        titulo: "Consulta de Serviços e Documentos",
+        descricao: "Acesso rápido ao portal oficial do governo federal",
+        etiqueta: "Utilidade",
+        icone: "🏛️",
+        cor: "bg-green",
+        link: proto + "www.gov.br/" + "pt-br"
+      }
+    ];
+
+    function renderizarAtalhos() {
+      const grid = document.getElementById('atalhos-rapidos');
+      grid.innerHTML = '';
+      atalhos.forEach(item => {
+        grid.innerHTML += `
+          <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="quick-item">
+            <div class="quick-circle">${item.icone}</div>
+            <span class="quick-label">${item.nome}</span>
+          </a>
+        `;
+      });
+    }
+
+    function renderizarLista(dados) {
+      const container = document.getElementById('lista-servicos');
+      container.innerHTML = '';
+
+      dados.forEach(item => {
+        container.innerHTML += `
+          <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="service-row">
+            <div class="row-left">
+              <div class="row-icon ${item.cor}">${item.icone}</div>
+              <div class="row-info">
+                <h3>${item.titulo}</h3>
+                <p>${item.descricao}</p>
+              </div>
+            </div>
+            <span class="row-badge">${item.etiqueta}</span>
+          </a>
+        `;
+      });
+    }
+
+    function filtrarLista() {
+      const termo = document.getElementById('busca').value.toLowerCase();
+      const filtrados = parceiros.filter(item =>
+        item.titulo.toLowerCase().includes(termo) ||
+        item.descricao.toLowerCase().includes(termo) ||
+        item.etiqueta.toLowerCase().includes(termo)
+      );
+      renderizarLista(filtrados);
+    }
+
+    renderizarAtalhos();
+    renderizarLista(parceiros);
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js');
+    }
+
+    let eventoInstalacao;
+    const btnInstalar = document.getElementById('btn-instalar');
+    const isIos = /iphone|ipad|ipod/.test(window.navigator.userAgent.toLowerCase());
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches;
+
+    if (isIos && !isStandalone) {
+      btnInstalar.style.display = 'inline-block';
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      eventoInstalacao = e;
+      btnInstalar.style.display = 'inline-block';
+    });
+
+    function instalarApp() {
+      if (eventoInstalacao) {
+        eventoInstalacao.prompt();
+        eventoInstalacao.userChoice.then(() => {
+          btnInstalar.style.display = 'none';
+          eventoInstalacao = null;
+        });
+      } else if (isIos) {
+        alert('Toque em Compartilhar (abaixo) e depois em "Adicionar à Tela de Início".');
+      }
+    }
+  </script>
+
+</body>
+</html>
