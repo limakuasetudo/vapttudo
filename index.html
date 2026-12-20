@@ -20,7 +20,7 @@
     .brand-text h1 span { color: #f97316; }
     .brand-text p { font-size: 11px; color: #94a3b8; }
 
-    .btn-install { display: none; background: #f97316; color: white; border: none; padding: 8px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .btn-install { display: inline-block; background: #f97316; color: white; border: none; padding: 8px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; }
     .btn-install:active { transform: scale(0.95); }
 
     .search-wrap { max-width: 540px; margin: 16px auto 0; }
@@ -236,20 +236,21 @@
       } else if (isIos) {
         alert('Toque em Compartilhar (abaixo) e depois em "Adicionar à Tela de Início".');
       }
-    }    function compartilharApp() {
-      const linkApp = proto + "limakuasetudo.github.io/" + "vapttudo/";
-      const textoConvite = "⚡ Conheça o VaptTudo! Ofertas, serviços, rastreio, CEP e imóveis em um só lugar:";
-      if (navigator.share) {
-        navigator.share({
-          title: 'VaptTudo',
-          text: textoConvite,
-          url: linkApp
+    }      function instalarApp() {
+      if (eventoInstalacao) {
+        eventoInstalacao.prompt();
+        eventoInstalacao.userChoice.then(() => {
+          eventoInstalacao = null;
         });
-           } else {
-        navigator.clipboard.writeText(textoConvite + " " + linkApp);
-        alert("Link do VaptTudo copiado! Agora é só colar no WhatsApp.");
+      } else if (isIos) {
+        alert('Toque em Compartilhar (abaixo) ➔ "Adicionar à Tela de Início".');
+      } else {
+        const linkApp = proto + "limakuasetudo.github.io/" + "vapttudo/";
+        navigator.clipboard.writeText(linkApp);
+        alert('✅ O VaptTudo já está instalado ou você está dentro do WhatsApp/Instagram.\n\nLink copiado! Cole no Google Chrome para instalar direto na tela.');
       }
     }
+
   </script>
 
 
