@@ -226,17 +226,7 @@
       btnInstalar.style.display = 'inline-block';
     });
 
-    function instalarApp() {
-      if (eventoInstalacao) {
-        eventoInstalacao.prompt();
-        eventoInstalacao.userChoice.then(() => {
-          btnInstalar.style.display = 'none';
-          eventoInstalacao = null;
-        });
-      } else if (isIos) {
-        alert('Toque em Compartilhar (abaixo) e depois em "Adicionar à Tela de Início".');
-      }
-    }      function instalarApp() {
+       function instalarApp() {
       if (eventoInstalacao) {
         eventoInstalacao.prompt();
         eventoInstalacao.userChoice.then(() => {
@@ -251,8 +241,36 @@
       }
     }
 
-  </script>
+    function compartilharApp() {
+      const linkApp = proto + "limakuasetudo.github.io/" + "vapttudo/";
+      const textoConvite = "⚡ Conheça o VaptTudo! Ofertas, serviços, rastreio, CEP e imóveis em um só lugar: ";
+      
+      if (navigator.share) {
+        navigator.share({
+          title: 'VaptTudo',
+          text: textoConvite,
+          url: linkApp
+        }).catch(() => {
+          copiarLinkFallback(textoConvite + linkApp);
+        });
+      } else {
+        copiarLinkFallback(textoConvite + linkApp);
+      }
+    }
 
+    function copiarLinkFallback(textoCompleto) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(textoCompleto).then(() => {
+          alert("✅ Convite e link do VaptTudo copiados!\n\nAgora é só abrir o WhatsApp e colar.");
+        }).catch(() => {
+          prompt("Copie o link abaixo para compartilhar:", textoCompleto);
+        });
+      } else {
+        prompt("Copie o link abaixo para compartilhar:", textoCompleto);
+      }
+    }
+  </script>
 
 </body>
 </html>
+
