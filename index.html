@@ -241,7 +241,7 @@
       }
     }
 
-           function compartilharApp() {
+               function compartilharApp() {
       const linkApp = proto + "limakuasetudo.github.io/" + "vapttudo/";
       const textoConvite = "⚡ Conheça o VaptTudo! Ofertas, serviços, rastreio, CEP e imóveis em um só lugar: ";
       const isMobile = /android|iphone|ipad|ipod/i.test(navigator.userAgent);
@@ -255,7 +255,9 @@
           copiarLinkFallback(textoConvite + linkApp);
         });
       } else {
-               window.open(proto + "web." + "whatsapp.com" + "/send?text=" + encodeURIComponent(textoConvite + linkApp), "_blank");
+        copiarLinkFallback(textoConvite + linkApp);
+      }
+    }
 
 
 
