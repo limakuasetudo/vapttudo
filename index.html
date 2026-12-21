@@ -242,8 +242,8 @@
       }
     }
 
-       const protoShare = "https://";
-const linkVapt = protoShare + "limakuasetudo.github.io/" + "vapttudo/";
+     const protoShare = "https://";
+const linkVapt = protoShare + "limakuasetudo.github.io/vapttudo/";
 const textoVapt = "⚡ Conheça o VaptTudo! Ofertas, serviços, rastreio, CEP e imóveis em um só lugar: ";
 
 function compartilharApp() {
@@ -260,13 +260,21 @@ function shareRede(rede) {
   let linkFinal = "";
 
   if (rede === "whatsapp") {
-    linkFinal = protoShare + "whatsapp.com" + "send?text=" + textoEncoded;
+    linkFinal = protoShare + "whatsapp.com" + textoEncoded;
   } else if (rede === "facebook") {
-    linkFinal = protoShare + "facebook.com" + "sharer/sharer.php?u=" + urlEncoded;
+    linkFinal = protoShare + "facebook.com" + urlEncoded;
   } else if (rede === "telegram") {
-    linkFinal = protoShare + "t.me/" + "share/url?url=" + urlEncoded + "&text=" + encodeURIComponent(textoVapt);
+    linkFinal = protoShare + "t.me/share/url?url=" + urlEncoded + "&text=" + encodeURIComponent(textoVapt);
   } else if (rede === "twitter") {
-    linkFinal = protoShare + "twitter.com" + "intent/tweet?text=" + textoEncoded;
+    linkFinal = protoShare + "twitter.com" + textoEncoded;
+  } else if (rede === "instagram") {
+    navigator.clipboard.writeText(textoVapt + linkVapt);
+    alert("✅ Link copiado! Agora é só colar na sua Bio, Story ou Direct do Instagram.");
+    linkFinal = protoShare + "instagram.com";
+  } else if (rede === "tiktok") {
+    navigator.clipboard.writeText(textoVapt + linkVapt);
+    alert("✅ Link copiado! Agora é só colar no seu perfil, vídeo ou mensagem do TikTok.");
+    linkFinal = protoShare + "tiktok.com";
   }
 
   window.open(linkFinal, "_blank");
@@ -283,6 +291,7 @@ function copiarLinkVapt() {
     }, 1500);
   });
 }
+
 
 
 
@@ -308,13 +317,16 @@ function copiarLinkVapt() {
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px;">
       <button onclick="shareRede('whatsapp')" style="background:#25D366; color:#000; border:none; padding:10px; border-radius:10px; font-weight:bold; cursor:pointer;">WhatsApp</button>
       <button onclick="shareRede('facebook')" style="background:#1877F2; color:#fff; border:none; padding:10px; border-radius:10px; font-weight:bold; cursor:pointer;">Facebook</button>
+      <button onclick="shareRede('instagram')" style="background:linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); color:#fff; border:none; padding:10px; border-radius:10px; font-weight:bold; cursor:pointer;">Instagram</button>
+      <button onclick="shareRede('tiktok')" style="background:#000000; color:#fff; border:1px solid #ff0050; padding:10px; border-radius:10px; font-weight:bold; cursor:pointer;">TikTok</button>
       <button onclick="shareRede('telegram')" style="background:#0088cc; color:#fff; border:none; padding:10px; border-radius:10px; font-weight:bold; cursor:pointer;">Telegram</button>
-      <button onclick="shareRede('twitter')" style="background:#000000; color:#fff; border:1px solid #334155; padding:10px; border-radius:10px; font-weight:bold; cursor:pointer;">X (Twitter)</button>
+      <button onclick="shareRede('twitter')" style="background:#0f172a; color:#fff; border:1px solid #334155; padding:10px; border-radius:10px; font-weight:bold; cursor:pointer;">X (Twitter)</button>
     </div>
 
     <button id="btn-copiar-link" onclick="copiarLinkVapt()" style="width:100%; background:#334155; color:#fff; border:1px solid #475569; padding:10px; border-radius:10px; font-weight:bold; cursor:pointer;">📋 Copiar Link do App</button>
   </div>
 </div>
+
 
 </body>
 </html>
