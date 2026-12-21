@@ -266,7 +266,7 @@ function shareRede(rede) {
   } else if (rede === "telegram") {
     linkFinal = protoShare + "t.me" + "/share/url?url=" + urlEncoded + "&text=" + encodeURIComponent(textoVapt);
   } else if (rede === "twitter") {
-    linkFinal = protoShare + "twitter.com" + "/intent/tweet?text=" + textoEncoded;
+    linkFinal = protoShare + "x.com" + "/intent/tweet?text=" + textoEncoded;
   } else if (rede === "instagram") {
     navigator.clipboard.writeText(textoVapt + linkVapt);
     alert("✅ Link copiado! Agora é só colar na sua Bio, Story ou Direct do Instagram.");
