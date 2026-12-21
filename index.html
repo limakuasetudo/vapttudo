@@ -242,23 +242,47 @@
       }
     }
 
-               function compartilharApp() {
-      const linkApp = proto + "limakuasetudo.github.io/" + "vapttudo/";
-      const textoConvite = "⚡ Conheça o VaptTudo! Ofertas, serviços, rastreio, CEP e imóveis em um só lugar: ";
-      const isMobile = /android|iphone|ipad|ipod/i.test(navigator.userAgent);
+       const protoShare = "https://";
+const linkVapt = protoShare + "limakuasetudo.github.io/" + "vapttudo/";
+const textoVapt = "⚡ Conheça o VaptTudo! Ofertas, serviços, rastreio, CEP e imóveis em um só lugar: ";
 
-      if (isMobile && navigator.share) {
-        navigator.share({
-          title: 'VaptTudo',
-          text: textoConvite,
-          url: linkApp
-        }).catch(() => {
-          copiarLinkFallback(textoConvite + linkApp);
-        });
-      } else {
-        copiarLinkFallback(textoConvite + linkApp);
-      }
-    }
+function compartilharApp() {
+  document.getElementById("modal-compartilhar").style.display = "flex";
+}
+
+function fecharModalCompartilhar() {
+  document.getElementById("modal-compartilhar").style.display = "none";
+}
+
+function shareRede(rede) {
+  const urlEncoded = encodeURIComponent(linkVapt);
+  const textoEncoded = encodeURIComponent(textoVapt + linkVapt);
+  let linkFinal = "";
+
+  if (rede === "whatsapp") {
+    linkFinal = protoShare + "whatsapp.com" + "send?text=" + textoEncoded;
+  } else if (rede === "facebook") {
+    linkFinal = protoShare + "facebook.com" + "sharer/sharer.php?u=" + urlEncoded;
+  } else if (rede === "telegram") {
+    linkFinal = protoShare + "t.me/" + "share/url?url=" + urlEncoded + "&text=" + encodeURIComponent(textoVapt);
+  } else if (rede === "twitter") {
+    linkFinal = protoShare + "twitter.com" + "intent/tweet?text=" + textoEncoded;
+  }
+
+  window.open(linkFinal, "_blank");
+  fecharModalCompartilhar();
+}
+
+function copiarLinkVapt() {
+  navigator.clipboard.writeText(textoVapt + linkVapt).then(() => {
+    const btn = document.getElementById("btn-copiar-link");
+    btn.innerText = "✅ Link Copiado!";
+    setTimeout(() => {
+      btn.innerText = "📋 Copiar Link do App";
+      fecharModalCompartilhar();
+    }, 1500);
+  });
+}
 
 
 
@@ -274,6 +298,23 @@
       }
     }
   </script>
+<div id="modal-compartilhar" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.75); z-index:9999; align-items:center; justify-content:center; padding:16px;">
+  <div style="background:#1e293b; border:1px solid #334155; border-radius:16px; width:100%; max-width:340px; padding:20px; color:white; font-family:sans-serif; box-shadow:0 10px 25px rgba(0,0,0,0.5);">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+      <h3 style="margin:0; font-size:16px;">📤 Compartilhar VaptTudo</h3>
+      <button onclick="fecharModalCompartilhar()" style="background:none; border:none; color:#94a3b8; font-size:20px; cursor:pointer;">✕</button>
+    </div>
+    
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px;">
+      <button onclick="shareRede('whatsapp')" style="background:#25D366; color:#000; border:none; padding:10px; border-radius:10px; font-weight:bold; cursor:pointer;">WhatsApp</button>
+      <button onclick="shareRede('facebook')" style="background:#1877F2; color:#fff; border:none; padding:10px; border-radius:10px; font-weight:bold; cursor:pointer;">Facebook</button>
+      <button onclick="shareRede('telegram')" style="background:#0088cc; color:#fff; border:none; padding:10px; border-radius:10px; font-weight:bold; cursor:pointer;">Telegram</button>
+      <button onclick="shareRede('twitter')" style="background:#000000; color:#fff; border:1px solid #334155; padding:10px; border-radius:10px; font-weight:bold; cursor:pointer;">X (Twitter)</button>
+    </div>
+
+    <button id="btn-copiar-link" onclick="copiarLinkVapt()" style="width:100%; background:#334155; color:#fff; border:1px solid #475569; padding:10px; border-radius:10px; font-weight:bold; cursor:pointer;">📋 Copiar Link do App</button>
+  </div>
+</div>
 
 </body>
 </html>
