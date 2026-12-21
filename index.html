@@ -260,13 +260,13 @@ function shareRede(rede) {
   let linkFinal = "";
 
   if (rede === "whatsapp") {
-    linkFinal = protoShare + "whatsapp.com" + textoEncoded;
+    linkFinal = protoShare + "whatsapp.com" + "/send?text=" + textoEncoded;
   } else if (rede === "facebook") {
-    linkFinal = protoShare + "facebook.com" + urlEncoded;
+    linkFinal = protoShare + "facebook.com" + "/sharer/sharer.php?u=" + urlEncoded;
   } else if (rede === "telegram") {
-    linkFinal = protoShare + "t.me/share/url?url=" + urlEncoded + "&text=" + encodeURIComponent(textoVapt);
+    linkFinal = protoShare + "t.me" + "/share/url?url=" + urlEncoded + "&text=" + encodeURIComponent(textoVapt);
   } else if (rede === "twitter") {
-    linkFinal = protoShare + "twitter.com" + textoEncoded;
+    linkFinal = protoShare + "twitter.com" + "/intent/tweet?text=" + textoEncoded;
   } else if (rede === "instagram") {
     navigator.clipboard.writeText(textoVapt + linkVapt);
     alert("✅ Link copiado! Agora é só colar na sua Bio, Story ou Direct do Instagram.");
@@ -280,6 +280,7 @@ function shareRede(rede) {
   window.open(linkFinal, "_blank");
   fecharModalCompartilhar();
 }
+
 
 function copiarLinkVapt() {
   navigator.clipboard.writeText(textoVapt + linkVapt).then(() => {
