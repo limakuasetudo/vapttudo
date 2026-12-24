@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VaptTudo — Ofertas, Serviços e Utilidades</title>
+  <meta name="description" content="Ofertas, serviços e utilidades do dia a dia num clique só — grátis e sem cadastro." />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      line-height: 1.5;
+    }
+
+    /* TOPO RESPONSIVO */
+    header {
+      background-color: #0f172a;
+      color: #ffffff;
+      padding: 18px 16px 22px;
+      border-bottom: 1px solid #1e293b;
+      width: 100%;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      width: 100%;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex-shrink: 1;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      white-space: nowrap;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-top {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      min-height: 40px;
+    }
+
+    .btn-share {
+      background-color: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+    }
+
+    .btn-install {
+      background-color: #f97316;
+      color: #ffffff;
+    }
+
+    /* AJUSTE PARA CELULAR (ATÉ 600PX E 360PX SEM QUEBRAR NEM CORTAR) */
+    @media (max-width: 600px) {
+      .share-label {
+        display: none;
+      }
+      .btn-share {
+        padding: 0;
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+      }
+      .btn-install {
+        padding: 10px 12px;
+        font-size: 13px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      header {
+        padding: 16px 12px 20px;
+      }
+      .brand-icon {
+        width: 34px;
+        height: 34px;
+        font-size: 17px;
+      }
+      .brand-title {
+        font-size: 18px;
+      }
+      .btn-install {
+        padding: 9px 10px;
+        font-size: 12px;
+      }
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #cbd5e1;
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+
+    /* BUSCA */
+    .search-box {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 14px 16px 14px 42px;
+      border-radius: 12px;
+      border: 1px solid #334155;
+      background-color: #1e293b;
+      color: #ffffff;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .search-box input::placeholder {
+      color: #94a3b8;
+    }
+
+    .search-box input:focus {
+      border-color: #f97316;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 16px;
+      color: #94a3b8;
+      pointer-events: none;
+    }
+
+    /* AVISO DE INSTALAÇÃO MANUAL */
+    #install-guide {
+      display: none;
+      background-color: #fff7ed;
+      border: 1px solid #fdba74;
+      color: #9a3412;
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-top: 12px;
+      font-size: 13px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    #install-guide button {
+      background: none;
+      border: none;
+      color: #9a3412;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    /* CONTEÚDO PRINCIPAL */
+    main {
+      padding: 20px 16px 40px;
+    }
+
+    .category-section {
+      margin-bottom: 28px;
+    }
+
+    .category-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .cards-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 72px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+
+    .card:active, .card:hover {
+      border-color: #f97316;
+      transform: translateY(-1px);
+    }
+
+    .card-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background-color: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .card-info {
+      min-width: 0;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 2px;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: #64748b;
+    }
+
+    .card-arrow {
+      font-size: 14px;
+      font-weight: 700;
+      color: #f97316;
+      flex-shrink: 0;
+    }
+
+    /* CAIXINHA DE DESTAQUE VIVAZ */
+    .vivaz-card {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      background-color: #ffffff;
+      border: 2px solid #c026d3;
+      border-radius: 14px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+      margin-bottom: 12px;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+
+    .vivaz-card:active, .vivaz-card:hover {
+      border-color: #a21caf;
+      transform: translateY(-1px);
+    }
+
+    .vivaz-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .vivaz-card-body {
+      padding: 14px 16px 16px;
+    }
+
+    .vivaz-card-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .vivaz-card-desc {
+      font-size: 13px;
+      color: #64748b;
+      margin-bottom: 12px;
+    }
+
+    .vivaz-card-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      background-color: #22c55e;
+      color: #052e16;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 12px 16px;
+      border-radius: 12px;
+      min-height: 46px;
+    }
+
+    .vivaz-card-disclaimer {
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 8px;
+      line-height: 1.35;
+    }
+
+    /* BUSCA SEM RESULTADO */
+    #no-results {
+      display: none;
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 24px 16px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    #no-results p {
+      font-size: 15px;
+      color: #334155;
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    /* SEÇÃO ANUNCIE NO VAPTTUDO */
+    .advertise-box {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 22px 18px;
+      margin-top: 16px;
+      border: 1px solid #334155;
+    }
+
+    .advertise-badge {
+      display: inline-block;
+      background-color: #f97316;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .advertise-box h2 {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .advertise-box p {
+      font-size: 14px;
+      color: #cbd5e1;
+      margin-bottom: 14px;
+    }
+
+    .advertise-benefits {
+      list-style: none;
+      margin-bottom: 16px;
+    }
+
+    .advertise-benefits li {
+      font-size: 14px;
+      color: #f1f5f9;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .price-placeholder {
+      background-color: rgba(249, 115, 22, 0.15);
+      border: 1px dashed #f97316;
+      color: #fdba74;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .btn-cta-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background-color: #25D366;
+      color: #052e16;
+      font-size: 15px;
+      font-weight: 800;
+      text-decoration: none;
+      padding: 14px 18px;
+      border-radius: 12px;
+      min-height: 48px;
+    }
+
+    .btn-cta-whatsapp:hover {
+      background-color: #22c55e;
+    }
+
+    /* RODAPÉ */
+    footer {
+      background-color: #0f172a;
+      color: #94a3b8;
+      padding: 24px 16px;
+      font-size: 13px;
+      border-top: 1px solid #1e293b;
+    }
+
+    footer strong {
+      color: #f8fafc;
+      display: block;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    footer p {
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CABEÇALHO -->
+  <header>
+    <div class="container">
+      <div class="top-bar">
+        <div class="brand">
+          <div class="brand-icon">⚡</div>
+          <span class="brand-title">VaptTudo</span>
+        </div>
+        <div class="top-actions">
+          <button type="button" class="btn-top btn-share" onclick="compartilharApp()" aria-label="Compartilhar">📤<span class="share-label"> Compartilhar</span></button>
+          <button type="button" class="btn-top btn-install" onclick="instalarApp()">📲 Baixar App</button>
+        </div>
+      </div>
+
+      <p class="subtitle">Ofertas, serviços e utilidades do dia a dia num clique só — grátis e sem cadastro</p>
+
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="campo-busca" placeholder="O que você procura hoje? (Ex: CEP, rastreio, ofertas...)" onkeyup="filtrarCards()" />
+      </div>
+
+      <!-- INSTRUÇÃO FALLBACK DE INSTALAÇÃO PWA -->
+      <div id="install-guide">
+        <span>📲 Para instalar: toque no menu <strong>⋮</strong> do navegador e escolha <strong>"Adicionar à tela inicial"</strong>.</span>
+        <button type="button" onclick="fecharAvisoInstalacao()" aria-label="Fechar aviso">✕</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="container">
+
+    <!-- MENSAGEM DE BUSCA VAZIA -->
+    <div id="no-results">
+      <p>Não encontramos isso ainda. Tente outra palavra — ou anuncie seu serviço aqui.</p>
+      <a class="btn-cta-whatsapp btn-anuncio-wpp" href="#" target="_blank" rel="noopener noreferrer">
+        💬 Quero anunciar no WhatsApp
+      </a>
+    </div>
+
+    <!-- CATEGORIA 1: UTILIDADES -->
+    <section class="category-section" data-category="utilidades">
+      <h2 class="category-title">🛠️ Utilidades</h2>
+      <div class="cards-grid">
+
+        <a id="link-rastreio" class="card item-card" data-search="rastreio rastrear encomenda correios pacote entrega" href="#" target="_blank" rel="noopener noreferrer">
+          <div class="card-left">
+            <div class="card-icon">📦</div>
+            <div class="card-info">
+              <div class="card-title">Rastrear Encomenda</div>
+              <div class="card-desc">Acompanhe seus pedidos e entregas rapidamente</div>
+            </div>
+          </div>
+          <span class="card-arrow">Abrir →</span>
+        </a>
+
+        <a id="link-cep" class="card item-card" data-search="buscar cep endereco rua correios" href="#" target="_blank" rel="noopener noreferrer">
+          <div class="card-left">
+            <div class="card-icon">📍</div>
+            <div class="card-info">
+              <div class="card-title">Buscar CEP</div>
+              <div class="card-desc">Consulte ruas e códigos postais em todo o Brasil</div>
+            </div>
+          </div>
+          <span class="card-arrow">Abrir →</span>
+        </a>
+
+        <a id="link-gov" class="card item-card" data-search="servicos gov br governo documentos cpf" href="#" target="_blank" rel="noopener noreferrer">
+          <div class="card-left">
+            <div class="card-icon">🏛️</div>
+            <div class="card-info">
+              <div class="card-title">Serviços Gov.br</div>
+              <div class="card-desc">Acesso direto ao portal oficial de serviços públicos</div>
+            </div>
+          </div>
+          <span class="card-arrow">Abrir →</span>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- CATEGORIA 2: OFERTAS -->
+    <section class="category-section" data-category="ofertas">
+      <h2 class="category-title">🔥 Ofertas</h2>
+      <div class="cards-grid">
+
+        <a id="link-magalu" class="card item-card" data-search="magalu magazine luiza ofertas compras loja parceira" href="#" target="_blank" rel="noopener noreferrer">
+          <div class="card-left">
+            <div class="card-icon">🛍️</div>
+            <div class="card-info">
+              <div class="card-title">Magalu — loja parceira (link de divulgador)</div>
+              <div class="card-desc">Ofertas selecionadas com entrega para todo o Brasil</div>
+            </div>
+          </div>
+          <span class="card-arrow">Ver →</span>
+        </a>
+
+        <a id="link-ml" class="card item-card" data-search="mercado livre ofertas promocoes compras" href="#" target="_blank" rel="noopener noreferrer">
+          <div class="card-left">
+            <div class="card-icon">⚡</div>
+            <div class="card-info">
+              <div class="card-title">Ofertas do Dia — Mercado Livre</div>
+              <div class="card-desc">Descontos e produtos em destaque</div>
+            </div>
+          </div>
+          <span class="card-arrow">Ver →</span>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- CATEGORIA 3: IMÓVEIS -->
+    <section class="category-section" data-category="imoveis">
+      <h2 class="category-title">🏢 Imóveis</h2>
+
+      <!-- CAIXINHA DE DESTAQUE VIVAZ -->
+      <a id="link-vivaz" class="vivaz-card item-card" data-search="vivaz apartamento imovel casa propria minha casa minha vida financiamento corretor sair do aluguel" href="#" target="_blank" rel="noopener noreferrer">
+        <img src="banner-vivaz-card.jpg" alt="Apartamentos Vivaz de 1 e 2 quartos em SP — indicação do Cicero. Simulação grátis" />
+        <div class="vivaz-card-body">
+          <div class="vivaz-card-title">Apartamentos Vivaz — indicação do Cicero</div>
+          <div class="vivaz-card-desc">1 e 2 quartos em SP. Análise de crédito grátis, ITBI e registro grátis* e piso laminado grátis*.</div>
+          <span class="vivaz-card-btn">Quero simulação grátis →</span>
+          <p class="vivaz-card-disclaimer">*Consulte as condições de cada empreendimento. Imagem ilustrativa.</p>
+        </div>
+      </a>
+
+      <div class="cards-grid">
+        <a class="card item-card btn-anuncio-wpp" data-search="imoveis apartamentos imobiliaria corretor anunciar" href="#" target="_blank" rel="noopener noreferrer">
+          <div class="card-left">
+            <div class="card-icon">🏠</div>
+            <div class="card-info">
+              <div class="card-title">Espaço para Imobiliária ou Corretor</div>
+              <div class="card-desc">Divulgue lançamentos e imóveis nesta categoria</div>
+            </div>
+          </div>
+          <span class="card-arrow">Anunciar →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- SEÇÃO PARCEIROS & OPORTUNIDADES + ANUNCIE NO VAPTTUDO -->
+    <section class="category-section" data-category="parceiros">
+      <h2 class="category-title">🤝 Parceiros & Oportunidades</h2>
+      <div class="cards-grid">
+        <a class="card item-card btn-anuncio-wpp" data-search="parceiro oportunidade espaco oficial divulgar" href="#" target="_blank" rel="noopener noreferrer">
+          <div class="card-left">
+            <div class="card-icon">🚀</div>
+            <div class="card-info">
+              <div class="card-title">Espaço Oficial para App ou Empresa</div>
+              <div class="card-desc">Seja um parceiro em destaque nesta lista</div>
+            </div>
+          </div>
+          <span class="card-arrow">Contato →</span>
+        </a>
+      </div>
+
+      <!-- SEÇÃO DE VENDA DE ANÚNCIO -->
+      <div class="advertise-box">
+        <span class="advertise-badge">Destaque Nacional</span>
+        <h2>Anuncie no VaptTudo</h2>
+        <p>Coloque sua loja, aplicativo ou prestação de serviço na frente de quem busca soluções rápidas todos os dias.</p>
+        <ul class="advertise-benefits">
+          <li>✅ Destaque na lista principal do aplicativo</li>
+          <li>✅ Botão direto para o seu WhatsApp ou loja online</li>
+          <li>✅ Sem burocracia: publicação rápida</li>
+        </ul>
+        <div class="price-placeholder">
+          Condição especial de lançamento — chama no WhatsApp pra saber os valores
+        </div>
+        <a class="btn-cta-whatsapp btn-anuncio-wpp" href="#" target="_blank" rel="noopener noreferrer">
+          💬 Quero anunciar
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer>
+    <div class="container">
+      <strong>VaptTudo — Hub de Serviços, Aplicativos e Ofertas Parceiras.</strong>
+      <p>Contato comercial pelo botão de anúncio no WhatsApp</p>
+      <p>Aviso de transparência: alguns links exibidos nesta página são de parceiros e programas de afiliados/divulgadores.</p>
+    </div>
+  </footer>
+
+  <!-- MODAL DE COMPARTILHAMENTO MULTI-REDES -->
+  <div id="modal-compartilhar" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(15,23,42,0.8); z-index:9999; align-items:center; justify-content:center; padding:16px;">
+    <div style="background:#1e293b; border:1px solid #334155; border-radius:16px; width:100%; max-width:340px; padding:20px; color:#ffffff; box-shadow:0 10px 25px rgba(0,0,0,0.5);">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h3 style="margin:0; font-size:16px; font-weight:700;">📤 Compartilhar VaptTudo</h3>
+        <button type="button" onclick="fecharModalCompartilhar()" style="background:none; border:none; color:#94a3b8; font-size:20px; cursor:pointer; padding:4px 8px;" aria-label="Fechar">✕</button>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px;">
+        <button type="button" onclick="shareRede('whatsapp')" style="background:#25D366; color:#052e16; border:none; padding:12px 10px; border-radius:10px; font-weight:700; font-size:14px; cursor:pointer;">WhatsApp</button>
+        <button type="button" onclick="shareRede('facebook')" style="background:#1877F2; color:#ffffff; border:none; padding:12px 10px; border-radius:10px; font-weight:700; font-size:14px; cursor:pointer;">Facebook</button>
+        <button type="button" onclick="shareRede('instagram')" style="background:linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); color:#ffffff; border:none; padding:12px 10px; border-radius:10px; font-weight:700; font-size:14px; cursor:pointer;">Instagram</button>
+        <button type="button" onclick="shareRede('tiktok')" style="background:#000000; color:#ffffff; border:1px solid #ff0050; padding:12px 10px; border-radius:10px; font-weight:700; font-size:14px; cursor:pointer;">TikTok</button>
+        <button type="button" onclick="shareRede('telegram')" style="background:#0088cc; color:#ffffff; border:none; padding:12px 10px; border-radius:10px; font-weight:700; font-size:14px; cursor:pointer;">Telegram</button>
+        <button type="button" onclick="shareRede('twitter')" style="background:#0f172a; color:#ffffff; border:1px solid #475569; padding:12px 10px; border-radius:10px; font-weight:700; font-size:14px; cursor:pointer;">X (Twitter)</button>
+      </div>
+
+      <button type="button" id="btn-copiar-link" onclick="copiarLinkVapt()" style="width:100%; background:#334155; color:#ffffff; border:1px solid #475569; padding:12px; border-radius:10px; font-weight:700; font-size:14px; cursor:pointer;">📋 Copiar link do app</button>
+    </div>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script>
+    const proto = "https://";
+
+    // LINKS EXATOS DOS CARDS E BANNERS
+    document.getElementById("link-rastreio").href = proto + "correios.com.br" + "/app/index.php";
+    document.getElementById("link-cep").href = proto + "correios.com.br" + "/app/endereco/index.php";
+    document.getElementById("link-gov").href = proto + "www." + "gov.br" + "/pt-br";
+    document.getElementById("link-magalu").href = proto + "www." + "magazinevoce.com.br" + "/magazinelimakuasetudo/";
+    document.getElementById("link-ml").href = proto + "mercadolivre.com" + "/sec/31Lp2yz";
+    document.getElementById("link-vivaz").href = proto + "linkoq.com" + "/hb0lCL";
+
+    // LINK DO APP PARA COMPARTILHAMENTO
+    const linkVapt = proto + "limakuasetudo.github.io" + "/vapttudo/";
+    const textoVapt = "⚡ Conheça o VaptTudo! Ofertas, serviços e utilidades do dia a dia num clique só: ";
+
+    // CONFIGURAÇÃO DO FUNIL DE ANÚNCIO NO WHATSAPP
+    const numeroWhatsAppAnuncio = "5511996058235";
+    const mensagemAnuncio = "Olá! Quero anunciar no VaptTudo. Pode me passar os formatos e valores?";
+    const urlWhatsAppAnuncio = proto + "api." + "whatsapp.com" + "/send?phone=" + numeroWhatsAppAnuncio + "&text=" + encodeURIComponent(mensagemAnuncio);
+
+    document.querySelectorAll(".btn-anuncio-wpp").forEach(botao => {
+      botao.setAttribute("href", urlWhatsAppAnuncio);
+    });
+
+    // INSTALAÇÃO PWA COM FALLBACK NA TELA
+    let deferredPrompt = null;
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    function instalarApp() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(() => {
+          deferredPrompt = null;
+        });
+      } else {
+        document.getElementById("install-guide").style.display = "flex";
+      }
+    }
+
+    function fecharAvisoInstalacao() {
+      document.getElementById("install-guide").style.display = "none";
+    }
+
+    // BUSCA AO VIVO POR CATEGORIA (INCLUI A CAIXINHA VIVAZ E OCULTA SEÇÃO VAZIA)
+    function filtrarCards() {
+      const termo = document.getElementById("campo-busca").value.toLowerCase().trim();
+      const secoes = document.querySelectorAll(".category-section");
+      let totalVisiveis = 0;
+
+      secoes.forEach(secao => {
+        const cards = secao.querySelectorAll(".item-card");
+        let visiveisNaSecao = 0;
+
+        cards.forEach(card => {
+          const textoCard = (card.innerText + " " + (card.getAttribute("data-search") || "")).toLowerCase();
+          if (textoCard.includes(termo)) {
+            card.style.display = "flex";
+            visiveisNaSecao++;
+            totalVisiveis++;
+          } else {
+            card.style.display = "none";
+          }
+        });
+
+        if (termo !== "" && visiveisNaSecao === 0) {
+          secao.style.display = "none";
+        } else {
+          secao.style.display = "block";
+        }
+      });
+
+      document.getElementById("no-results").style.display = (totalVisiveis === 0) ? "block" : "none";
+    }
+
+    // MODAL DE COMPARTILHAMENTO
+    function compartilharApp() {
+      document.getElementById("modal-compartilhar").style.display = "flex";
+    }
+
+    function fecharModalCompartilhar() {
+      document.getElementById("modal-compartilhar").style.display = "none";
+    }
+
+    function shareRede(rede) {
+      const urlEncoded = encodeURIComponent(linkVapt);
+      const textoEncoded = encodeURIComponent(textoVapt + linkVapt);
+      let linkFinal = "";
+
+      if (rede === "whatsapp") {
+        linkFinal = proto + "api." + "whatsapp.com" + "/send?text=" + textoEncoded;
+      } else if (rede === "facebook") {
+        linkFinal = proto + "www." + "facebook.com" + "/sharer/sharer.php?u=" + urlEncoded;
+      } else if (rede === "telegram") {
+        linkFinal = proto + "t." + "me" + "/share/url?url=" + urlEncoded + "&text=" + encodeURIComponent(textoVapt);
+      } else if (rede === "twitter") {
+        linkFinal = proto + "x." + "com" + "/intent/tweet?text=" + textoEncoded;
+      } else if (rede === "instagram") {
+        navigator.clipboard.writeText(textoVapt + linkVapt);
+        alert("✅ Link copiado! Agora é só colar na sua Bio, Story ou Direct do Instagram.");
+        linkFinal = proto + "www." + "instagram.com";
+      } else if (rede === "tiktok") {
+        navigator.clipboard.writeText(textoVapt + linkVapt);
+        alert("✅ Link copiado! Agora é só colar no seu perfil, vídeo ou mensagem do TikTok.");
+        linkFinal = proto + "www." + "tiktok.com";
+      }
+
+      window.open(linkFinal, "_blank");
+      fecharModalCompartilhar();
+    }
+
+    function copiarLinkVapt() {
+      navigator.clipboard.writeText(textoVapt + linkVapt).then(() => {
+        const btn = document.getElementById("btn-copiar-link");
+        btn.innerText = "✅ Link copiado!";
+        setTimeout(() => {
+          btn.innerText = "📋 Copiar link do app";
+          fecharModalCompartilhar();
+        }, 1500);
+      });
+    }
+  </script>
+
+</body>
+</html>
