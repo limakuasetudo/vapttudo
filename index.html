@@ -307,6 +307,43 @@
       flex-shrink: 0;
     }
 
+    /* BANNER DESTAQUE VIVAZ */
+    .banner-wrapper {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      margin-bottom: 12px;
+    }
+
+    .banner-link {
+      display: block;
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+      border: 1px solid #e2e8f0;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+
+    .banner-link:active, .banner-link:hover {
+      border-color: #f97316;
+      transform: translateY(-1px);
+    }
+
+    .banner-link img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .banner-disclaimer {
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 6px;
+      padding: 0 4px;
+      line-height: 1.35;
+    }
+
     /* BUSCA SEM RESULTADO */
     #no-results {
       display: none;
@@ -543,19 +580,16 @@
     <!-- CATEGORIA 3: IMÓVEIS -->
     <section class="category-section" data-category="imoveis">
       <h2 class="category-title">🏢 Imóveis</h2>
-      <div class="cards-grid">
 
-        <a id="link-vivaz" class="card item-card" data-search="vivaz apartamento imovel casa propria minha casa minha vida financiamento corretor" href="#" target="_blank" rel="noopener noreferrer">
-          <div class="card-left">
-            <div class="card-icon">🏢</div>
-            <div class="card-info">
-              <div class="card-title">Apartamentos Vivaz — indicação do Cicero</div>
-              <div class="card-desc">1 e 2 quartos em SP. Deixe seu contato e receba atendimento e simulação gratuita</div>
-            </div>
-          </div>
-          <span class="card-arrow">Ver →</span>
+      <!-- BANNER DE DESTAQUE VIVAZ -->
+      <div class="banner-wrapper item-card" data-search="vivaz apartamento imovel casa propria minha casa minha vida financiamento corretor sair do aluguel">
+        <a id="link-vivaz" class="banner-link" href="#" target="_blank" rel="noopener noreferrer">
+          <img src="banner-vivaz-cicero.webp" alt="Apartamentos Vivaz de 1 e 2 quartos em SP — indicação do Cicero. Quero simulação grátis" />
         </a>
+        <p class="banner-disclaimer">Imagem ilustrativa. Benefícios sujeitos às condições de cada empreendimento.</p>
+      </div>
 
+      <div class="cards-grid">
         <a class="card item-card btn-anuncio-wpp" data-search="imoveis apartamentos imobiliaria corretor anunciar" href="#" target="_blank" rel="noopener noreferrer">
           <div class="card-left">
             <div class="card-icon">🏠</div>
@@ -566,7 +600,6 @@
           </div>
           <span class="card-arrow">Anunciar →</span>
         </a>
-
       </div>
     </section>
 
@@ -641,7 +674,7 @@
   <script>
     const proto = "https://";
 
-    // LINKS EXATOS DOS CARDS
+    // LINKS EXATOS DOS CARDS E BANNERS
     document.getElementById("link-rastreio").href = proto + "correios.com.br" + "/app/index.php";
     document.getElementById("link-cep").href = proto + "correios.com.br" + "/app/endereco/index.php";
     document.getElementById("link-gov").href = proto + "www." + "gov.br" + "/pt-br";
@@ -685,7 +718,7 @@
       document.getElementById("install-guide").style.display = "none";
     }
 
-    // BUSCA AO VIVO POR CATEGORIA (OCULTA SEÇÃO INTEIRA SE NÃO HOUVER RESULTADO NA SEÇÃO)
+    // BUSCA AO VIVO POR CATEGORIA (INCLUI O BANNER E OCULTA SEÇÃO VAZIA)
     function filtrarCards() {
       const termo = document.getElementById("campo-busca").value.toLowerCase().trim();
       const secoes = document.querySelectorAll(".category-section");
