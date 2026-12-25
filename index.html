@@ -373,6 +373,50 @@
       line-height: 1.35;
     }
 
+    /* MODAL DO BANNER VIVAZ */
+    #modal-vivaz {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(15, 23, 42, 0.85);
+      z-index: 10000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-vivaz-box {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      margin: auto;
+    }
+
+    .modal-vivaz-fechar {
+      position: absolute;
+      top: -14px;
+      right: -6px;
+      z-index: 2;
+      width: 36px;
+      height: 36px;
+      border: none;
+      border-radius: 50%;
+      background-color: #ffffff;
+      color: #0f172a;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    #modal-vivaz .vivaz-card {
+      margin: 0 auto;
+    }
+
     /* BUSCA SEM RESULTADO */
     #no-results {
       display: none;
@@ -610,18 +654,19 @@
     <section class="category-section" data-category="imoveis">
       <h2 class="category-title">🏢 Imóveis</h2>
 
-      <!-- CAIXINHA DE DESTAQUE VIVAZ -->
-      <a id="link-vivaz" class="vivaz-card item-card" data-search="vivaz apartamento imovel casa propria minha casa minha vida financiamento corretor sair do aluguel" href="#" target="_blank" rel="noopener noreferrer">
-        <img src="banner-vivaz-card.jpg" alt="Apartamentos Vivaz de 1 e 2 quartos em SP — indicação do Cicero. Simulação grátis" />
-        <div class="vivaz-card-body">
-          <div class="vivaz-card-title">Apartamentos Vivaz — indicação do Cicero</div>
-          <div class="vivaz-card-desc">1 e 2 quartos em SP. Análise de crédito grátis, ITBI e registro grátis* e piso laminado grátis*.</div>
-          <span class="vivaz-card-btn">Quero simulação grátis →</span>
-          <p class="vivaz-card-disclaimer">*Consulte as condições de cada empreendimento. Imagem ilustrativa.</p>
-        </div>
-      </a>
-
       <div class="cards-grid">
+        <!-- CAIXINHA PEQUENA VIVAZ: AO CLICAR, ABRE O BANNER -->
+        <a href="#" class="card item-card" data-search="vivaz apartamento imovel casa propria minha casa minha vida financiamento corretor sair do aluguel" onclick="abrirBannerVivaz(event)" aria-haspopup="dialog">
+          <div class="card-left">
+            <div class="card-icon">🏢</div>
+            <div class="card-info">
+              <div class="card-title">Apartamentos Vivaz — indicação do Cicero</div>
+              <div class="card-desc">1 e 2 quartos em SP • simulação grátis</div>
+            </div>
+          </div>
+          <span class="card-arrow">Ver →</span>
+        </a>
+
         <a class="card item-card btn-anuncio-wpp" data-search="imoveis apartamentos imobiliaria corretor anunciar" href="#" target="_blank" rel="noopener noreferrer">
           <div class="card-left">
             <div class="card-icon">🏠</div>
@@ -680,6 +725,22 @@
       <p>Aviso de transparência: alguns links exibidos nesta página são de parceiros e programas de afiliados/divulgadores.</p>
     </div>
   </footer>
+
+  <!-- MODAL DO BANNER VIVAZ -->
+  <div id="modal-vivaz" role="dialog" aria-modal="true" aria-label="Banner Apartamentos Vivaz" onclick="fecharBannerVivazFora(event)">
+    <div class="modal-vivaz-box">
+      <button type="button" class="modal-vivaz-fechar" onclick="fecharBannerVivaz()" aria-label="Fechar banner">✕</button>
+      <a id="link-vivaz" class="vivaz-card" href="#" target="_blank" rel="noopener noreferrer">
+        <img src="banner-vivaz-card.jpg" alt="Apartamentos Vivaz de 1 e 2 quartos em SP — indicação do Cicero. Simulação grátis" />
+        <div class="vivaz-card-body">
+          <div class="vivaz-card-title">Apartamentos Vivaz — indicação do Cicero</div>
+          <div class="vivaz-card-desc">1 e 2 quartos em SP. Análise de crédito grátis, ITBI e registro grátis* e piso laminado grátis*.</div>
+          <span class="vivaz-card-btn">Quero simulação grátis →</span>
+          <p class="vivaz-card-disclaimer">*Consulte as condições de cada empreendimento. Imagem ilustrativa.</p>
+        </div>
+      </a>
+    </div>
+  </div>
 
   <!-- MODAL DE COMPARTILHAMENTO MULTI-REDES -->
   <div id="modal-compartilhar" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(15,23,42,0.8); z-index:9999; align-items:center; justify-content:center; padding:16px;">
@@ -780,6 +841,30 @@
 
       document.getElementById("no-results").style.display = (totalVisiveis === 0) ? "block" : "none";
     }
+
+    // MODAL DO BANNER VIVAZ
+    function abrirBannerVivaz(event) {
+      event.preventDefault();
+      document.getElementById("modal-vivaz").style.display = "flex";
+      document.body.style.overflow = "hidden";
+    }
+
+    function fecharBannerVivaz() {
+      document.getElementById("modal-vivaz").style.display = "none";
+      document.body.style.overflow = "";
+    }
+
+    function fecharBannerVivazFora(event) {
+      if (event.target.id === "modal-vivaz") {
+        fecharBannerVivaz();
+      }
+    }
+
+    document.addEventListener("keydown", function(event) {
+      if (event.key === "Escape") {
+        fecharBannerVivaz();
+      }
+    });
 
     // MODAL DE COMPARTILHAMENTO
     function compartilharApp() {
