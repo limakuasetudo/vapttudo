@@ -876,6 +876,10 @@
       botao.setAttribute("href", urlWhatsAppAnuncio);
     });
 
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    }
+
     // INSTALAÇÃO PWA COM FALLBACK NA TELA
     let deferredPrompt = null;
 
